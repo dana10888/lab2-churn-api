@@ -70,8 +70,11 @@ jobs:
             const { execSync } = require('child_process');
 
             const plan = execSync(
-              'terraform show -no-color infra-local/tfplan',
-              { encoding: 'utf8' }
+              'terraform show -no-color tfplan',
+              {
+              cwd: 'infra-local',
+              encoding: 'utf8'
+              }
             );
 
             const body = '### Terraform Plan\n\n```hcl\n' +
