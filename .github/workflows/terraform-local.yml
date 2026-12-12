@@ -51,6 +51,7 @@ jobs:
       - name: Trivy Security Scan
         uses: aquasecurity/trivy-action@c1824fd6edce30d7ab345a9989de00bbd46ef284
         with:
+          version: v0.69.2
           scan-type: config
           scan-ref: infra-local
           format: table
