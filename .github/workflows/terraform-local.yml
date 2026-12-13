@@ -28,7 +28,7 @@ jobs:
     env:
       TF_VAR_owner: ${{ github.repository_owner }}
       TF_VAR_image: ghcr.io/dana10888/lab2-churn-api
-      TF_VAR_image_tag: sha-47391fb
+      TF_VAR_image_tag: sha-5923aa5
 
     steps:
       - name: Checkout repository
