@@ -32,7 +32,7 @@ jobs:
         run: python -m pytest tests/test_api.py -v
 
       - name: Build Docker image
-        run: docker build -t churn-api:ci .
+        run: docker build --build-arg GIT_SHA="$GITHUB_SHA" -t churn-api:ci .
 
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@master
