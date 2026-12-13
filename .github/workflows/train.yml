@@ -42,18 +42,18 @@ jobs:
       - name: Find the champion to beat
         run: |
           BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          rm -f "$RUNNER_TEMP/champion.json"
 
-          if [ -n "$BASE" ] && git show "${BASE}:artifacts/champion.json" > "$RUNNER_TEMP/champion.json" 2>/dev/null; then
+          if [ -n "$BASE" ] && git cat-file -e "${BASE}:artifacts/champion.json" 2>/dev/null; then
+            git show "${BASE}:artifacts/champion.json" > "$RUNNER_TEMP/champion.json"
             echo "Champion found on base branch"
-          elif [ -f artifacts/champion.json ]; then
-            cp artifacts/champion.json "$RUNNER_TEMP/champion.json"
-            echo "Using the committed Lab 3 champion"
+            cat "$RUNNER_TEMP/champion.json"
+          elif [ -n "$BASE" ] && git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            echo "No champion on base branch: first promotion"
           else
-            echo "ERROR: No champion found"
+            echo "ERROR: Cannot verify base commit"
             exit 1
           fi
-
-          cat "$RUNNER_TEMP/champion.json"
 
       - name: Train the candidates
         run: |
