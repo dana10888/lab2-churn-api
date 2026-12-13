@@ -48,6 +48,7 @@ resource "docker_container" "api" {
     name = docker_network.lab.name
   }
 
+
   healthcheck {
     test = [
       "CMD",
@@ -55,6 +56,11 @@ resource "docker_container" "api" {
       "-c",
       "import urllib.request; urllib.request.urlopen('http://localhost:${var.container_port}${var.health_path}')"
     ]
+
+    interval     = "30s"
+    retries      = 3
+    start_period = "10s"
+    timeout      = "5s"
   }
 
   dynamic "labels" {
